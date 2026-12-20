@@ -125,7 +125,11 @@ Stop and remove all three Postgres containers in one step:
 docker rm -f postgres1 postgres2 postgres3
 ```
 
-> 💡 In Docker Desktop you can do the same visually: open the **Containers** view, select all the running Postgres containers, and delete them together.
+Confirm they're gone:
+
+```bash
+docker ps -a --filter name=postgres
+```
 
 ## ✅ Recap
 

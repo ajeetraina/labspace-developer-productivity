@@ -53,9 +53,13 @@ When these run, Testcontainers will:
 2. Run the tests against those real containers
 3. Tear the containers down when the run completes
 
-You can watch the containers appear and disappear in Docker Desktop or Testcontainers Desktop:
+To watch the containers appear and disappear, open a second terminal before running the tests and stream container events:
 
-![Testcontainers in action](https://github.com/user-attachments/assets/9277a932-2227-4cf2-97ab-758e1dd3ea38)
+```bash
+docker events --filter type=container --filter event=start --filter event=destroy --format '{{.Action}}  {{.Actor.Attributes.image}}'
+```
+
+Each test container prints a `start` line when Testcontainers creates it and a `destroy` line when it's torn down. Press `Ctrl+C` to stop watching.
 
 ## 🔍 Inside the integration test
 
